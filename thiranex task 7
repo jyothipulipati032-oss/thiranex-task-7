@@ -1,0 +1,65 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample raw dataset
+data = {
+    'Name': ['Ravi', 'Anu', 'Ravi', None, 'Kiran'],
+    'Department': ['IT', 'HR', 'IT', 'Finance', 'hr'],
+    'Salary': [50000, 45000, 50000, 60000, None]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+print("Original Data:")
+print(df)
+
+# -----------------------------
+# DATA CLEANING
+# -----------------------------
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+# Fill missing names with 'Unknown'
+df['Name'] = df['Name'].fillna('Unknown')
+
+# Fill missing salary with average salary
+df['Salary'] = df['Salary'].fillna(df['Salary'].mean())
+
+# Standardize department names
+df['Department'] = df['Department'].str.upper()
+
+print("\nCleaned Data:")
+print(df)
+
+# -----------------------------
+# AUTOMATED REPORT
+# -----------------------------
+
+print("\n===== SUMMARY REPORT =====")
+print("Total Employees:", len(df))
+print("Average Salary:", round(df['Salary'].mean(), 2))
+print("Departments:", df['Department'].unique())
+
+# Department-wise salary report
+report = df.groupby('Department')['Salary'].mean()
+
+print("\nDepartment-wise Average Salary:")
+print(report)
+
+# Save report to CSV
+report.to_csv('department_report.csv')
+
+print("\nReport saved as department_report.csv")
+
+# -----------------------------
+# VISUALIZATION
+# -----------------------------
+
+report.plot(kind='bar')
+plt.title('Average Salary by Department')
+plt.xlabel('Department')
+plt.ylabel('Average Salary')
+plt.tight_layout()
+plt.show()
